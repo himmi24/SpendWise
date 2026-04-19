@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+expenses.db
+expenses_legacy_backup
+recurring_expenses_legacy_backup
+.streamlit/secrets.toml

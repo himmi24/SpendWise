@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendWise | Smart Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <section class="hero-panel">
+      <div class="hero-glow hero-glow-top"></div>
+      <div class="hero-glow hero-glow-bottom"></div>
+      <p class="eyebrow">Smart Expense Tracker</p>
+      <h1>Spend clearly. Save intentionally.</h1>
+      <p class="hero-copy">
+        Track your daily expenses, discover monthly patterns, and export beautiful reports in one clean workspace.
+      </p>
+
+      <div class="hero-feature-grid">
+        <article class="hero-feature-card">
+          <span class="hero-feature-icon">01</span>
+          <div>
+            <h2>Private accounts</h2>
+            <p>Each user gets a separate profile and expense history stored locally on this device.</p>
+          </div>
+        </article>
+        <article class="hero-feature-card">
+          <span class="hero-feature-icon">02</span>
+          <div>
+            <h2>Monthly intelligence</h2>
+            <p>See smart comparisons like category spikes, biggest expense day, and savings signals.</p>
+          </div>
+        </article>
+        <article class="hero-feature-card">
+          <span class="hero-feature-icon">03</span>
+          <div>
+            <h2>Instant PDF reports</h2>
+            <p>Generate a print-ready summary and save it as a PDF directly from your browser.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <main class="workspace-panel">
+      <section class="auth-card" id="authCard">
+        <div class="auth-header">
+          <p class="eyebrow">Welcome back</p>
+          <h2 id="authTitle">Create your account</h2>
+          <p id="authSubtitle">Start tracking expenses with a modern dashboard built for clarity.</p>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <div class="input-group">
+            <label for="authName">Full name</label>
+            <input id="authName" name="name" type="text" placeholder="Alex Johnson">
+          </div>
+          <div class="input-group">
+            <label for="authEmail">Email</label>
+            <input id="authEmail" name="email" type="email" placeholder="alex@example.com" required>
+          </div>
+          <div class="input-group">
+            <label for="authPassword">Password</label>
+            <input id="authPassword" name="password" type="password" placeholder="Minimum 6 characters" required>
+          </div>
+          <button type="submit" class="primary-btn" id="authSubmit">Sign up</button>
+        </form>
+
+        <button class="ghost-switch" id="authToggle" type="button">
+          Already have an account? Log in
+        </button>
+        <p class="status-message" id="authMessage"></p>
+      </section>
+
+      <section class="dashboard hidden" id="dashboard">
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">Expense command center</p>
+            <h2 id="welcomeTitle">Hello</h2>
+            <p id="welcomeText">Here's a clean view of your spending habits this month.</p>
+          </div>
+          <div class="header-actions">
+            <button class="secondary-btn" id="exportPdfBtn" type="button">Export PDF</button>
+            <button class="secondary-btn" id="logoutBtn" type="button">Logout</button>
+          </div>
+        </header>
+
+        <section class="summary-grid">
+          <article class="summary-card accent-card">
+            <p>Total this month</p>
+            <h3 id="monthlyTotal">Rs 0</h3>
+            <span id="monthlyTrend">No change yet</span>
+          </article>
+          <article class="summary-card">
+            <p>Transactions</p>
+            <h3 id="transactionCount">0</h3>
+            <span id="averageSpend">Avg Rs 0</span>
+          </article>
+          <article class="summary-card">
+            <p>Top category</p>
+            <h3 id="topCategory">None yet</h3>
+            <span id="topCategorySpend">Rs 0 spent</span>
+          </article>
+          <article class="summary-card">
+            <p>Highest expense</p>
+            <h3 id="highestExpense">Rs 0</h3>
+            <span id="highestExpenseLabel">Add a transaction</span>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel-card form-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Add expense</p>
+                <h3>Capture spending in seconds</h3>
+              </div>
+            </div>
+
+            <form id="expenseForm" class="expense-form">
+              <div class="input-grid">
+                <div class="input-group">
+                  <label for="expenseTitle">Expense name</label>
+                  <input id="expenseTitle" name="title" type="text" placeholder="Lunch with team" required>
+                </div>
+                <div class="input-group">
+                  <label for="expenseAmount">Amount</label>
+                  <input id="expenseAmount" name="amount" type="number" min="0" step="0.01" placeholder="450" required>
+                </div>
+                <div class="input-group">
+                  <label for="expenseCategory">Category</label>
+                  <select id="expenseCategory" name="category" required>
+                    <option value="">Select category</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Health">Health</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Education">Education</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label for="expenseDate">Date</label>
+                  <input id="expenseDate" name="date" type="date" required>
+                </div>
+                <div class="input-group">
+                  <label for="expensePayment">Payment method</label>
+                  <select id="expensePayment" name="paymentMethod" required>
+                    <option value="UPI">UPI</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Card">Card</option>
+                    <option value="Net Banking">Net Banking</option>
+                    <option value="Wallet">Wallet</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label for="expenseNotes">Notes</label>
+                  <input id="expenseNotes" name="notes" type="text" placeholder="Optional">
+                </div>
+              </div>
+              <button type="submit" class="primary-btn">Add expense</button>
+            </form>
+          </article>
+
+          <article class="panel-card insights-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Smart insights</p>
+                <h3>This month at a glance</h3>
+              </div>
+            </div>
+            <div class="insight-list" id="insightList"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid lower-grid">
+          <article class="panel-card chart-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Category breakdown</p>
+                <h3>Where your money is going</h3>
+              </div>
+            </div>
+            <div id="categoryChart" class="category-chart"></div>
+          </article>
+
+          <article class="panel-card table-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Recent activity</p>
+                <h3>Latest expenses</h3>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Expense</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="expenseTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <section class="print-report" id="printReport" aria-hidden="true"></section>
+
+  <template id="insightTemplate">
+    <article class="insight-card">
+      <span class="insight-pill"></span>
+      <p class="insight-text"></p>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
